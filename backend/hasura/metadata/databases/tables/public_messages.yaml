@@ -1,0 +1,50 @@
+table:
+  schema: public
+  name: messages
+object_relationships:
+  - name: chat
+    using:
+      foreign_key_constraint_on: chat_id
+insert_permissions:
+  - role: user
+    permission:
+      check:
+        _and:
+          - user_id:
+              _eq: X-Hasura-User-Id
+          - is_bot:
+              _eq: false
+      set:
+        user_id: x-hasura-user-id
+      columns:
+        - chat_id
+        - message_text
+        - is_bot
+select_permissions:
+  - role: user
+    permission:
+      columns: '*'
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+      allow_aggregations: false
+update_permissions:
+  - role: user
+    permission:
+      columns:
+        - message_text
+      filter:
+        _and:
+          - user_id:
+              _eq: X-Hasura-User-Id
+          - is_bot:
+              _eq: false
+delete_permissions:
+  - role: user
+    permission:
+      filter:
+        _and:
+          - user_id:
+              _eq: X-Hasura-User-Id
+          - is_bot:
+              _eq: false

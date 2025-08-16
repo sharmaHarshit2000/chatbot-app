@@ -1,0 +1,5 @@
+version: 3
+endpoint: https://ubbqwgjqqvockoeuocqs.hasura.eu-central-1.nhost.run
+admin_secret: ",hkzJ5jL02CQsl1fB'fM%10gMHi+cYPk"
+metadata_directory: metadata
+migrations_directory: migrations
